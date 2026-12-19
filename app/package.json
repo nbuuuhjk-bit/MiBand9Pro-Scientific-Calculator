@@ -1,0 +1,17 @@
+{
+  "name": "miband9pro-scientific-calculator",
+  "version": "1.0.0",
+  "description": "Scientific calculator for Xiaomi Smart Band 9 Pro",
+  "private": true,
+  "engines": {
+    "node": ">=14"
+  },
+  "scripts": {
+    "build": "aiot build",
+    "release": "aiot release"
+  },
+  "devDependencies": {
+    "@aiot-toolkit/jsc": "^1.0.3",
+    "aiot-toolkit": "^2.0.5"
+  }
+}
