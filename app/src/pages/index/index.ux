@@ -61,9 +61,9 @@ function CalculatorParser(source, answer) {
   this.s = source.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
   // Support implicit multiplication: 2pi, 2(3+1), (2+3)(4+5), pi2.
   this.s = this.s
-    .replace(/(\\d|\\))(?=(?:pi\\b|e\\b|Ans\\b|sin\\s*\\(|cos\\s*\\(|tan\\s*\\(|sqrt\\s*\\(|ln\\s*\\(|log\\s*\\(|\\())/g, "$1*")
-    .replace(/\\b(pi|e|Ans)(?=(?:\\d|\\.|\\())/g, "$1*")
-    .replace(/\\)(?=(?:\\d|\\.|pi\\b|e\\b|Ans\\b|\\())/g, ")*");
+    .replace(/(\d|\))(?=(?:pi\b|e\b|Ans\b|sin\s*\(|cos\s*\(|tan\s*\(|sqrt\s*\(|ln\s*\(|log\s*\(|\())/g, "$1*")
+    .replace(/\b(pi|e|Ans)(?=(?:\d|\.|\())/g, "$1*")
+    .replace(/\)(?=(?:\d|\.|pi\b|e\b|Ans\b|\())/g, ")*");
   this.i = 0;
   this.answer = answer || 0;
 }
