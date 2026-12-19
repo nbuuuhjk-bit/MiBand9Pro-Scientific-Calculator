@@ -12,22 +12,38 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 18
+
       - name: Install dependencies
         working-directory: app
         run: npm install
+
       - name: Build RPK
         working-directory: app
         run: npm run build
-      - name: Upload build output
+
+      - name: Inspect build output
+        shell: bash
+        run: |
+          echo "Files generated under app (excluding node_modules):"
+          find app -type f -not -path '*/node_modules/*' -printf '%p (%s bytes)\n' | sort
+          echo "Searching for installable packages:"
+          find app -type f \( -iname '*.rpk' -o -iname '*.hap' \) -not -path '*/node_modules/*' -print
+          if ! find app -type f \( -iname '*.rpk' -o -iname '*.hap' \) -not -path '*/node_modules/*' -print -quit | grep -q .; then
+            echo "::error::Build completed but no .rpk or .hap package was found."
+            exit 1
+          fi
+
+      - name: Upload installable package
         uses: actions/upload-artifact@v4
         with:
           name: miband9pro-scientific-calculator
           path: |
-            app/dist/**/*.rpk
-            app/dist/**/*.hap
-          if-no-files-found: warn
+            app/**/*.rpk
+            app/**/*.hap
+          if-no-files-found: error
           retention-days: 30
