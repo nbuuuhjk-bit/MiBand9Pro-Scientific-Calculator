@@ -1,0 +1,7 @@
+<script>
+export default {
+  onCreate() {
+    console.log("MiBand 9 Pro Scientific Calculator created")
+  }
+}
+</script>
