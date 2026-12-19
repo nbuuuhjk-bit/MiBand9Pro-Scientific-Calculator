@@ -2,60 +2,42 @@
   <div class="page">
     <div class="topbar">
       <text class="app-name">SCI CALC</text>
-      <text class="mode">DEG</text>
+      <text class="mode">{{pageTitle}} · DEG</text>
     </div>
     <div class="display">
       <text class="expression">{{expression}}</text>
       <text class="result">{{result}}</text>
     </div>
-    <div class="key-row">
-      <div class="key function" onclick="tap('sin(')"><text>sin</text></div>
-      <div class="key function" onclick="tap('cos(')"><text>cos</text></div>
-      <div class="key function" onclick="tap('tan(')"><text>tan</text></div>
-      <div class="key function" onclick="tap('sqrt(')"><text>√</text></div>
+    <div class="key-area">
+      <div class="page-keys" if="{{currentPage === 0}}">
+<div class="key-row"><div class="key clear" onclick="clearAll()"><text>AC</text></div><div class="key function" onclick="backspace()"><text>DEL</text></div><div class="key function" onclick="tap('(')"><text>(</text></div><div class="key function" onclick="tap(')')"><text>)</text></div></div>
+<div class="key-row"><div class="key number" onclick="tap('7')"><text>7</text></div><div class="key number" onclick="tap('8')"><text>8</text></div><div class="key number" onclick="tap('9')"><text>9</text></div><div class="key operator" onclick="tap('/')"><text>÷</text></div></div>
+<div class="key-row"><div class="key number" onclick="tap('4')"><text>4</text></div><div class="key number" onclick="tap('5')"><text>5</text></div><div class="key number" onclick="tap('6')"><text>6</text></div><div class="key operator" onclick="tap('*')"><text>×</text></div></div>
+<div class="key-row"><div class="key number" onclick="tap('1')"><text>1</text></div><div class="key number" onclick="tap('2')"><text>2</text></div><div class="key number" onclick="tap('3')"><text>3</text></div><div class="key operator" onclick="tap('-')"><text>−</text></div></div>
+<div class="key-row"><div class="key number" onclick="tap('0')"><text>0</text></div><div class="key number" onclick="tap('.')"><text>.</text></div><div class="key operator" onclick="tap('+')"><text>+</text></div><div class="key equals" onclick="calculate()"><text>=</text></div></div>
+</div>
+      <div class="page-keys" elif="{{currentPage === 1}}">
+<div class="key-row"><div class="key function" onclick="tap('sin(')"><text>sin</text></div><div class="key function" onclick="tap('cos(')"><text>cos</text></div><div class="key function" onclick="tap('tan(')"><text>tan</text></div><div class="key function" onclick="tap('sqrt(')"><text>√</text></div></div>
+<div class="key-row"><div class="key function" onclick="tap('ln(')"><text>ln</text></div><div class="key function" onclick="tap('log(')"><text>log</text></div><div class="key function" onclick="tap('^2')"><text>x²</text></div><div class="key function" onclick="tap('^')"><text>xʸ</text></div></div>
+<div class="key-row"><div class="key function" onclick="tap('(')"><text>(</text></div><div class="key function" onclick="tap(')')"><text>)</text></div><div class="key function" onclick="tap('pi')"><text>π</text></div><div class="key function" onclick="tap('e')"><text>e</text></div></div>
+<div class="key-row"><div class="key clear" onclick="clearAll()"><text>AC</text></div><div class="key function" onclick="backspace()"><text>DEL</text></div><div class="key operator" onclick="tap('/')"><text>÷</text></div><div class="key operator" onclick="tap('*')"><text>×</text></div></div>
+<div class="key-row"><div class="key operator" onclick="tap('-')"><text>−</text></div><div class="key operator" onclick="tap('+')"><text>+</text></div><div class="key function" onclick="tap('Ans')"><text>Ans</text></div><div class="key equals" onclick="calculate()"><text>=</text></div></div>
+</div>
+      <div class="page-keys" else>
+<div class="key-row"><div class="key function" onclick="tap('pi')"><text>π</text></div><div class="key function" onclick="tap('e')"><text>e</text></div><div class="key function" onclick="tap('Ans')"><text>Ans</text></div><div class="key function" onclick="tap('^')"><text>xʸ</text></div></div>
+<div class="key-row"><div class="key function" onclick="tap('sqrt(')"><text>√</text></div><div class="key function" onclick="tap('^2')"><text>x²</text></div><div class="key function" onclick="tap('ln(')"><text>ln</text></div><div class="key function" onclick="tap('log(')"><text>log</text></div></div>
+<div class="key-row"><div class="key function" onclick="tap('sin(')"><text>sin</text></div><div class="key function" onclick="tap('cos(')"><text>cos</text></div><div class="key function" onclick="tap('tan(')"><text>tan</text></div><div class="key function" onclick="tap('(')"><text>(</text></div></div>
+<div class="key-row"><div class="key function" onclick="tap(')')"><text>)</text></div><div class="key clear" onclick="clearAll()"><text>AC</text></div><div class="key function" onclick="backspace()"><text>DEL</text></div><div class="key equals" onclick="calculate()"><text>=</text></div></div>
+<div class="key-row"><div class="key operator" onclick="tap('/')"><text>÷</text></div><div class="key operator" onclick="tap('*')"><text>×</text></div><div class="key operator" onclick="tap('-')"><text>−</text></div><div class="key operator" onclick="tap('+')"><text>+</text></div></div>
+</div>
     </div>
-    <div class="key-row">
-      <div class="key function" onclick="tap('ln(')"><text>ln</text></div>
-      <div class="key function" onclick="tap('log(')"><text>log</text></div>
-      <div class="key function" onclick="tap('^')"><text>xʸ</text></div>
-      <div class="key function" onclick="tap('(')"><text>(</text></div>
+    <div class="bottom-nav">
+      <div class="tab" onclick="switchPage(0)"><text>基础</text></div>
+      <div class="tab" onclick="switchPage(1)"><text>科学</text></div>
+      <div class="tab" onclick="switchPage(2)"><text>更多</text></div>
     </div>
-    <div class="key-row">
-      <div class="key number" onclick="tap('7')"><text>7</text></div>
-      <div class="key number" onclick="tap('8')"><text>8</text></div>
-      <div class="key number" onclick="tap('9')"><text>9</text></div>
-      <div class="key operator" onclick="tap('/')"><text>÷</text></div>
-    </div>
-    <div class="key-row">
-      <div class="key number" onclick="tap('4')"><text>4</text></div>
-      <div class="key number" onclick="tap('5')"><text>5</text></div>
-      <div class="key number" onclick="tap('6')"><text>6</text></div>
-      <div class="key operator" onclick="tap('*')"><text>×</text></div>
-    </div>
-    <div class="key-row">
-      <div class="key number" onclick="tap('1')"><text>1</text></div>
-      <div class="key number" onclick="tap('2')"><text>2</text></div>
-      <div class="key number" onclick="tap('3')"><text>3</text></div>
-      <div class="key operator" onclick="tap('-')"><text>−</text></div>
-    </div>
-    <div class="key-row">
-      <div class="key number" onclick="tap('0')"><text>0</text></div>
-      <div class="key number" onclick="tap('.')"><text>.</text></div>
-      <div class="key operator" onclick="tap('+')"><text>+</text></div>
-      <div class="key equals" onclick="calculate()"><text>=</text></div>
-    </div>
-    <div class="bottom-row">
-      <div class="small-key clear" onclick="clearAll()"><text>AC</text></div>
-      <div class="small-key" onclick="backspace()"><text>DEL</text></div>
-      <div class="small-key" onclick="tap('pi')"><text>π</text></div>
-      <div class="small-key" onclick="tap('e')"><text>e</text></div>
-      <div class="small-key" onclick="tap('Ans')"><text>Ans</text></div>
-      <div class="small-key" onclick="tap(')')"><text>)</text></div>
-    </div>
-    <text class="hint">三角函数使用角度制 · 结果可继续计算</text>
   </div>
 </template>
-
 <script>
 function CalculatorParser(source, answer) {
   this.s = source.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
@@ -168,7 +150,13 @@ export default {
   private: {
     expression: "",
     result: "0",
-    lastAnswer: 0
+    lastAnswer: 0,
+    currentPage: 0,
+    pageTitle: "基础"
+  },
+  switchPage(page) {
+    this.currentPage = page;
+    this.pageTitle = page === 0 ? "基础" : (page === 1 ? "科学" : "更多");
   },
   tap(value) {
     this.expression = this.expression + value;
@@ -205,97 +193,25 @@ export default {
   }
 }
 </script>
-
 <style>
-.page {
-  width: 100%;
-  height: 100%;
-  flex-direction: column;
-  background-color: #10131d;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-.topbar {
-  height: 25px;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-}
-.app-name {
-  color: #8e9bb8;
-  font-size: 10px;
-  font-weight: bold;
-}
-.mode {
-  color: #66d9c2;
-  font-size: 10px;
-}
-.display {
-  height: 62px;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-end;
-  padding-right: 7px;
-}
-.expression {
-  color: #aab4c8;
-  font-size: 15px;
-  text-overflow: ellipsis;
-  lines: 1;
-}
-.result {
-  color: #ffffff;
-  font-size: 25px;
-  font-weight: bold;
-  text-overflow: ellipsis;
-  lines: 1;
-}
-.key-row {
-  height: 39px;
-  flex-direction: row;
-  justify-content: space-between;
-  margin-bottom: 4px;
-}
-.key {
-  width: 24%;
-  height: 36px;
-  border-radius: 8px;
-  justify-content: center;
-  align-items: center;
-}
-.key text {
-  font-size: 16px;
-  font-weight: bold;
-  color: #ffffff;
-}
-.number { background-color: #252b3b; }
-.function { background-color: #263d4a; }
-.operator { background-color: #35435c; }
-.equals { background-color: #167c72; }
-.bottom-row {
-  height: 29px;
-  flex-direction: row;
-  justify-content: space-between;
-  margin-top: 1px;
-}
-.small-key {
-  width: 15.5%;
-  height: 27px;
-  border-radius: 6px;
-  background-color: #30384a;
-  justify-content: center;
-  align-items: center;
-}
-.small-key text {
-  color: #dce5f5;
-  font-size: 10px;
-  font-weight: bold;
-}
-.clear { background-color: #743d4b; }
-.hint {
-  color: #68748a;
-  font-size: 8px;
-  text-align: center;
-  margin-top: 3px;
-}
+.page { width:100%; height:100%; flex-direction:column; background-color:#10131d; padding-left:7px; padding-right:7px; padding-top:5px; padding-bottom:5px; }
+.topbar { height:28px; flex-direction:row; justify-content:space-between; align-items:center; }
+.app-name { color:#8e9bb8; font-size:11px; font-weight:bold; }
+.mode { color:#66d9c2; font-size:10px; }
+.display { height:88px; flex-direction:column; justify-content:center; align-items:flex-end; padding-right:8px; margin-bottom:4px; background-color:#171d2a; border-radius:12px; }
+.expression { color:#aab4c8; font-size:15px; text-overflow:ellipsis; lines:1; }
+.result { color:#ffffff; font-size:29px; font-weight:bold; text-overflow:ellipsis; lines:1; }
+.key-area { flex:1; flex-direction:column; }
+.page-keys { flex:1; flex-direction:column; justify-content:space-around; }
+.key-row { flex:1; flex-direction:row; justify-content:space-between; align-items:center; margin-bottom:4px; }
+.key { width:24%; height:88%; border-radius:10px; justify-content:center; align-items:center; }
+.key text { font-size:18px; font-weight:bold; color:#ffffff; }
+.number { background-color:#252b3b; }
+.function { background-color:#263d4a; }
+.operator { background-color:#35435c; }
+.equals { background-color:#167c72; }
+.clear { background-color:#743d4b; }
+.bottom-nav { height:42px; flex-direction:row; justify-content:space-around; align-items:center; margin-top:3px; background-color:#171d2a; border-radius:12px; }
+.tab { width:31%; height:32px; justify-content:center; align-items:center; border-radius:9px; background-color:#30384a; }
+.tab text { color:#e2e8f0; font-size:14px; font-weight:bold; }
 </style>
