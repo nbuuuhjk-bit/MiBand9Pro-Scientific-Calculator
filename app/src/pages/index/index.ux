@@ -59,6 +59,11 @@
 <script>
 function CalculatorParser(source, answer) {
   this.s = source.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
+  // Support implicit multiplication: 2pi, 2(3+1), (2+3)(4+5), pi2.
+  this.s = this.s
+    .replace(/(\\d|\\))(?=(?:pi\\b|e\\b|Ans\\b|sin\\s*\\(|cos\\s*\\(|tan\\s*\\(|sqrt\\s*\\(|ln\\s*\\(|log\\s*\\(|\\())/g, "$1*")
+    .replace(/\\b(pi|e|Ans)(?=(?:\\d|\\.|\\())/g, "$1*")
+    .replace(/\\)(?=(?:\\d|\\.|pi\\b|e\\b|Ans\\b|\\())/g, ")*");
   this.i = 0;
   this.answer = answer || 0;
 }
@@ -174,7 +179,17 @@ export default {
     this.result = "0";
   },
   backspace() {
-    this.expression = this.expression.substring(0, this.expression.length - 1);
+    var functions = ["sqrt(", "sin(", "cos(", "tan(", "log(", "ln("];
+    var removed = false;
+    for (var i = 0; i < functions.length; i++) {
+      var token = functions[i];
+      if (this.expression.slice(-token.length) === token) {
+        this.expression = this.expression.substring(0, this.expression.length - token.length);
+        removed = true;
+        break;
+      }
+    }
+    if (!removed) this.expression = this.expression.substring(0, this.expression.length - 1);
     this.result = "0";
   },
   calculate() {
